@@ -1,4 +1,4 @@
-# REVA — social commerce prototype
+# REVA — social commerce prototype and backend foundation
 
 A multi-page frontend prototype for REVA, a social-commerce platform that turns a
 creator's social media content into a store people can buy from and track.
@@ -8,8 +8,10 @@ in separate apps — social presence, products and customers, and sales, payment
 and fulfilment. It is explicitly **alongside** TikTok, Instagram and WhatsApp,
 not a replacement for them.
 
-Everything is local mock data. There is no auth, no payments, no database and no
-network calls beyond the static build.
+The commerce UI still uses local mock data. Stage 1 adds a Neon PostgreSQL
+database, Drizzle migrations, seller-owned content, variant stock, guest cart and
+order records, tracking link checks, shared validation, frontend
+request helpers and automated checks. Seller registration uses Neon Auth in development. Payments remain simulated. See [the backend setup guide](docs/backend-foundation.md).
 
 ## Pages
 
@@ -21,8 +23,10 @@ network calls beyond the static build.
 | `/shoppers` | Shopper pitch, buyer protection, featured products, help centre (`#help`)  |
 | `/store`    | Demo storefront (`?creator=handle`) with a cart drawer and fake checkout   |
 | `/orders`   | Order reference form, delivery timeline, order summary and receipt         |
-| `/start`    | Three-step onboarding wizard (store, products, payouts) with a live preview |
-| `/signin`   | Sign-in screen — accepts anything, no auth                                  |
+| `/signup`, `/start` | Seller registration with email or Google |
+| `/verify-email` | Email verification and code resend |
+| `/terms`, `/privacy` | Seller preview notices for review |
+| `/signin`   | Seller sign-in and account status                                  |
 | `/about`    | Positioning, story and principles                                          |
 | anything    | 404 with links back into the catalogue                                     |
 
@@ -32,13 +36,14 @@ so no routing dependency was added.
 ## Run it
 
 ```sh
-npm install
+npm ci             # Node 24; package-lock.json is the dependency source of truth
 npm run dev        # http://localhost:5173 (Vite + the Worker in workerd)
 npm run typecheck  # tsc --noEmit
+npm run check      # types, tests, migration checks and production build
 npm run build      # dist/client (assets) + dist/saas_landing/index.js (Worker)
 ```
 
-`bun run dev` works too if Bun is installed.
+Use npm for dependency changes so the lockfile and CI stay consistent.
 
 ## Edit it
 

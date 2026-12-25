@@ -57,7 +57,7 @@ export function CreatorsPage() {
         title="Post like you always do. Get paid like a business."
         description="REVA is the store, checkout and order system behind your content. Keep your audience on TikTok and WhatsApp — add the part that takes payment, tracks stock and ships the order."
       >
-        <Button href="/start">Open your store</Button>
+        <Button href="/signup">Open your store</Button>
         <Button href="#how" variant="quiet">
           See how it works
         </Button>
@@ -191,7 +191,7 @@ export function CreatorsPage() {
               The questions creators ask most, answered without the sales pitch. Still unsure?
               Nothing here is live in this prototype.
             </p>
-            <Button href="/start" variant="quiet" className="mt-6">
+            <Button href="/signup" variant="quiet" className="mt-6">
               Try the onboarding
             </Button>
           </Reveal>

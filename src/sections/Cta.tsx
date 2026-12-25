@@ -23,7 +23,7 @@ export function Cta() {
                 {cta.description}
               </p>
               <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-                <Button href="/start" variant="inverse" size="lg" className="gap-3 pl-7 pr-6 font-semibold">
+                <Button href="/signup" variant="inverse" size="lg" className="gap-3 pl-7 pr-6 font-semibold">
                   {cta.button}
                   <ArrowRight className="size-[18px]" />
                 </Button>

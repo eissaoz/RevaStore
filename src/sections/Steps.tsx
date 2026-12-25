@@ -22,7 +22,7 @@ export function Steps() {
             <p className="max-w-[280px] text-[14.5px] leading-relaxed text-muted">
               No setup fees, no developer, no waiting for approval.
             </p>
-            <Button href="/start" variant="quiet" className="mt-4">
+            <Button href="/signup" variant="quiet" className="mt-4">
               Open a store
               <ArrowRight />
             </Button>

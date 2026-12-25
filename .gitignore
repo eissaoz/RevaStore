@@ -6,3 +6,8 @@ dist
 !.dev.vars.example
 .DS_Store
 *.log
+.env
+.env.*
+!.env.example
+.neon
+coverage

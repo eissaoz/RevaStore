@@ -5,12 +5,14 @@ import { Home } from './pages/Home'
 import { NotFound } from './pages/NotFound'
 import { Orders } from './pages/Orders'
 import { Shoppers } from './pages/Shoppers'
-import { SignIn } from './pages/SignIn'
-import { Start } from './pages/Start'
+import { lazy, Suspense } from 'react'
+import { SellerNotice } from './pages/SellerNotice'
 import { Store } from './pages/Store'
 import { Footer } from './sections/Footer'
 import { Nav } from './sections/Nav'
 import { RouterProvider, useRouter } from './lib/router'
+
+const SellerAccess = lazy(() => import('./pages/SignIn'))
 
 function Routes() {
   const { path } = useRouter()
@@ -31,10 +33,16 @@ function Routes() {
       return <Orders />
     case '/about':
       return <About />
+    case '/terms':
+    case '/privacy':
+      return <SellerNotice privacy={route === '/privacy'} />
     case '/start':
-      return <Start />
+    case '/signup':
+    case '/verify-email':
     case '/signin':
-      return <SignIn />
+      return <Suspense fallback={<p role="status" className="p-12 text-center">Loading account…</p>}>
+        <SellerAccess key={route === '/signin' ? 'signin' : 'register'} />
+      </Suspense>
     default:
       return <NotFound />
   }

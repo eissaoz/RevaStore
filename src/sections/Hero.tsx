@@ -53,7 +53,7 @@ export function Hero() {
               </p>
               <p className="mt-1 text-[16px] text-muted">{hero.start.subtitle}</p>
             </div>
-            <Button href="/start" size="lg" className="gap-3 pl-7 pr-6 font-semibold">
+            <Button href="/signup" size="lg" className="gap-3 pl-7 pr-6 font-semibold">
               {hero.start.cta}
               <ArrowRight className="size-[18px]" strokeWidth={2} />
             </Button>

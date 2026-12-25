@@ -40,7 +40,7 @@ export function Explore() {
         title="Shop the creators you already follow"
         description="Small brands, limited drops and independent makers — with a storefront you can buy from directly. No screenshots in DMs, no lost order numbers."
       >
-        <Button href="/start">Start selling</Button>
+        <Button href="/signup">Start selling</Button>
         <Button href="/orders" variant="quiet">
           Track an order
         </Button>
@@ -135,7 +135,7 @@ export function Explore() {
               </p>
             </div>
             <div className="flex flex-wrap gap-3 lg:justify-end">
-              <Button href="/start">Create your store</Button>
+              <Button href="/signup">Create your store</Button>
               <Button href="/creators" variant="quiet">
                 How it works
               </Button>

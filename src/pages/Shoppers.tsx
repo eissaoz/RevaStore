@@ -238,7 +238,7 @@ export function Shoppers() {
                 If you make things and post about them, your store can be live tonight.
               </p>
             </div>
-            <Button href="/start">Create your store</Button>
+            <Button href="/signup">Create your store</Button>
           </div>
         </Container>
       </section>

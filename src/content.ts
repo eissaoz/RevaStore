@@ -22,7 +22,7 @@ export const nav = {
     ],
   },
   signIn: { label: 'Sign In', href: '/signin' },
-  cta: { label: 'Get Started', href: '/start' },
+  cta: { label: 'Get Started', href: '/signup' },
 }
 
 export const hero = {
@@ -181,7 +181,7 @@ export const footer = {
     {
       title: 'Creators',
       links: [
-        { label: 'Start selling', href: '/start' },
+        { label: 'Start selling', href: '/signup' },
         { label: 'Store builder', href: '/creators' },
         { label: 'Payments', href: '/creators#payments' },
         { label: 'Orders & delivery', href: '/creators#orders' },
@@ -208,8 +208,8 @@ export const footer = {
   ],
   legal: `© ${new Date().getFullYear()} REVA, Inc. All rights reserved.`,
   legalLinks: [
-    { label: 'Privacy', href: '/about' },
-    { label: 'Terms', href: '/about' },
+    { label: 'Privacy', href: '/privacy' },
+    { label: 'Terms', href: '/terms' },
     { label: 'Cookies', href: '/about' },
   ],
 }
