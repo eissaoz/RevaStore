@@ -1,9 +1,10 @@
-import { sellerSession } from "../../shared/api"
-import { authURL, sellerProfile, subject } from "../services/sellers"
+import { z } from 'zod'
+import { deliverCode, verifiedEmailEvent } from '../services/auth-email'
+import { authURL, sellerProfile, subject } from '../services/sellers'
 import { Hono } from 'hono'
 import { sql } from 'drizzle-orm'
 import { bodyLimit } from 'hono/body-limit'
-import { subscribeInput } from '../../shared/api'
+import { sellerSession, subscribeInput } from '../../shared/api'
 import { createDatabase } from '../db/client'
 import type { AppEnv } from '../env'
 import { AppError } from '../errors'
@@ -32,4 +33,14 @@ api.post('/seller/registration', async c => {
   const input = await parseJson(c, sellerSession)
   const userId = await subject(c.req.header('Authorization'), authURL(c.env))
   return c.json(await sellerProfile(createDatabase(c.env), userId, input.sessionId, !!input.terms))
+})
+
+api.post('/auth/email', async c => {
+  const from = z.string().email().safeParse(c.env.AUTH_EMAIL_FROM)
+  if (!from.success || !c.env.RESEND_API_KEY) {
+    throw new AppError(503, 'EMAIL_UNAVAILABLE', 'Email delivery is not configured.')
+  }
+  const event = await verifiedEmailEvent(c.req.raw, authURL(c.env))
+  await deliverCode(event, from.data, c.env.RESEND_API_KEY)
+  return c.json({ ok: true })
 })

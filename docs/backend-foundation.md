@@ -250,3 +250,25 @@ The project owner confirmed both registration paths in development. Email
 registration passed with full name, password confirmation and email code
 verification. Google registration also passed. These checks used the shared
 Neon sender. Repeat delivery checks when switching to branded email.
+
+### REVA verification emails
+
+The optional Worker route POST /api/auth/email handles signed Neon Auth
+`send.otp` email events. The template includes the REVA monogram, a plain-text
+alternative and the expiry in Nairobi time. The delivery adapter uses Resend.
+No webhook is enabled by a Git push. Keep shared delivery until the new sender
+is ready. Google consent-screen branding is a separate OAuth configuration.
+
+1. Verify a sending domain in Resend. Set AUTH_EMAIL_FROM to a bare address
+   on that domain and RESEND_API_KEY as a Worker secret. Never put the key
+   in client variables, Git or logs.
+2. Deploy the Worker over HTTPS with the matching branch NEON_AUTH_BASE_URL.
+   Ensure requests without a signature fail with 401. A 503 means configuration
+   is incomplete.
+3. Register the URL ending in /api/auth/email for send.otp only on the matching
+   development branch. Preserve existing webhook settings. This replaces shared
+   delivery for that event. Do not subscribe SMS or magic links to this route.
+4. Test registration, resend and actual code verification in a controlled inbox.
+   Check sender, image, subject, expiry and spam placement. Monitor non-2xx
+   responses without logging request bodies. Restore the previous webhook
+   settings if delivery fails. Repeat independently before production.
